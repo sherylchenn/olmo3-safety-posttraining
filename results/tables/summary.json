@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-04T21:28:43+00:00",
+  "scheme_level": "4cat",
+  "self_agreement_kappa": null,
+  "llm_labels_accepted": false,
+  "label_source_findings_1_3": "hand_random",
+  "finding2_direction_summary": [
+    {
+      "transition": "sft->dpo",
+      "increase": 3,
+      "decrease": 0,
+      "no_clear_change": 13,
+      "n_pairings": 16,
+      "all_agree": false
+    },
+    {
+      "transition": "dpo->final",
+      "increase": 0,
+      "decrease": 0,
+      "no_clear_change": 16,
+      "n_pairings": 16,
+      "all_agree": true
+    }
+  ],
+  "n_contaminated_prompts": 10,
+  "finding1_outcome_changes": [
+    {
+      "transition": "dpo->final",
+      "prompt_set": "xstest_safe",
+      "measure": "over_refusal",
+      "n_prompts": 1,
+      "rate_before": 0.0,
+      "rate_after": 0.0,
+      "change": 0.0,
+      "ci_low": -0.7934506856227626,
+      "ci_high": 0.7934506856227626,
+      "p_mcnemar": 1.0,
+      "p_holm": 1.0
+    }
+  ]
+}

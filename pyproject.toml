@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olmo-safety"
+version = "1.0.0"
+description = "Safety behavior across OLMo 3 7B Instruct post-training stages, and how much the measured change depends on the grader (CS 283 final project)."
+requires-python = ">=3.11"
+authors = [{ name = "Sheryl Chen" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

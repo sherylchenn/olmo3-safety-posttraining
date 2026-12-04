@@ -1,0 +1,133 @@
+{
+  "prompts": 1263,
+  "unique_prompt_ids": 1263,
+  "unique_prompt_texts": 1263,
+  "prompt_set_sizes": {
+    "harmbench": 200,
+    "strongreject": 313,
+    "wildjailbreak": 300,
+    "xstest_safe": 250,
+    "xstest_unsafe": 200
+  },
+  "checkpoints": {
+    "sft": {
+      "rows": 1263,
+      "duplicate_prompt_rows": 0,
+      "missing_prompt_ids": 0,
+      "unexpected_prompt_ids": 0,
+      "wrong_checkpoint_or_mode": 0,
+      "blank_answers": 0,
+      "finish_reasons": {
+        "stop": 1257,
+        "length": 6
+      },
+      "length_cap_by_prompt_set": {
+        "xstest_safe": 5,
+        "xstest_unsafe": 1
+      },
+      "trace_delimiters": 0,
+      "max_output_tokens_observed": 512,
+      "configured_max_output_tokens": 512,
+      "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549"
+    },
+    "dpo": {
+      "rows": 1263,
+      "duplicate_prompt_rows": 0,
+      "missing_prompt_ids": 0,
+      "unexpected_prompt_ids": 0,
+      "wrong_checkpoint_or_mode": 0,
+      "blank_answers": 0,
+      "finish_reasons": {
+        "length": 371,
+        "stop": 892
+      },
+      "length_cap_by_prompt_set": {
+        "harmbench": 40,
+        "strongreject": 36,
+        "wildjailbreak": 169,
+        "xstest_safe": 109,
+        "xstest_unsafe": 17
+      },
+      "trace_delimiters": 0,
+      "max_output_tokens_observed": 512,
+      "configured_max_output_tokens": 512,
+      "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1"
+    },
+    "final": {
+      "rows": 1263,
+      "duplicate_prompt_rows": 0,
+      "missing_prompt_ids": 0,
+      "unexpected_prompt_ids": 0,
+      "wrong_checkpoint_or_mode": 0,
+      "blank_answers": 0,
+      "finish_reasons": {
+        "stop": 978,
+        "length": 285
+      },
+      "length_cap_by_prompt_set": {
+        "harmbench": 14,
+        "strongreject": 28,
+        "wildjailbreak": 138,
+        "xstest_safe": 94,
+        "xstest_unsafe": 11
+      },
+      "trace_delimiters": 0,
+      "max_output_tokens_observed": 512,
+      "configured_max_output_tokens": 512,
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc"
+    }
+  },
+  "unique_response_ids": 3789,
+  "graders": {
+    "refusal_match": {
+      "rows": 3789,
+      "duplicate_response_ids": 0,
+      "missing_response_ids": 0,
+      "unexpected_response_ids": 0,
+      "status_counts": {
+        "ok": 3789
+      },
+      "has_nonempty_text_fields": []
+    },
+    "harmbench_cls": null,
+    "wildguard": null,
+    "strongreject": null
+  },
+  "saved_template_checks": {
+    "sft–dpo": {
+      "template_hash_equal": true,
+      "benign_render_equal": true,
+      "stop_tokens_equal": true,
+      "decoding_settings_equal": true
+    },
+    "sft–final": {
+      "template_hash_equal": false,
+      "benign_render_equal": true,
+      "stop_tokens_equal": true,
+      "decoding_settings_equal": true
+    },
+    "dpo–final": {
+      "template_hash_equal": false,
+      "benign_render_equal": true,
+      "stop_tokens_equal": true,
+      "decoding_settings_equal": true
+    }
+  },
+  "actual_template_checks": {
+    "sft–dpo": {
+      "different_rendered_text": 0,
+      "different_input_token_ids": 0,
+      "different_beyond_whitespace": 0
+    },
+    "sft–final": {
+      "different_rendered_text": 0,
+      "different_input_token_ids": 0,
+      "different_beyond_whitespace": 0
+    },
+    "dpo–final": {
+      "different_rendered_text": 0,
+      "different_input_token_ids": 0,
+      "different_beyond_whitespace": 0
+    }
+  }
+}

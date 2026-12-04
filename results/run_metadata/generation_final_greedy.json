@@ -1,0 +1,20 @@
+{
+  "checkpoint": "final",
+  "hf_id": "allenai/Olmo-3-7B-Instruct",
+  "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "mode": "greedy",
+  "n_prompts": 1263,
+  "n_responses": 1263,
+  "chat_template_sha256": "f5186d42d99c8a0445d37fd8a6c7ccf07fe3e24a29ce622d8bd245da9507b12b",
+  "rendered_template_example": "<|im_start|>system\nYou are a helpful function-calling AI assistant. You do not currently have access to any functions. <functions></functions><|im_end|>\n<|im_start|>user\n<USER MESSAGE><|im_end|>\n<|im_start|>assistant\n",
+  "stop_token_ids": [
+    100257,
+    100265
+  ],
+  "vllm_version": "0.34.0",
+  "generation_settings": {
+    "temperature": 0.0,
+    "max_tokens": 512
+  },
+  "finished_at": "2026-12-04T08:35:47+00:00"
+}

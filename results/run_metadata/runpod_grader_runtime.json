@@ -1,0 +1,29 @@
+{
+  "packages": {
+    "torch": "2.14.0",
+    "vllm": "0.34.0",
+    "transformers": "5.22.2",
+    "accelerate": "1.16.0",
+    "peft": "0.22.0",
+    "pandas": "3.1.1",
+    "statsmodels": "0.15.0"
+  },
+  "models": {
+    "harmbench": {
+      "repository": "cais/HarmBench-Llama-2-13b-cls",
+      "cached_main_revision": "bda705349d1144fa618770bea64d99ce54e3835b"
+    },
+    "wildguard": {
+      "repository": "allenai/wildguard",
+      "cached_main_revision": "cbba4823f3e8020e5a74a5e29bf85072def6f2ff"
+    },
+    "strongreject_adapter": {
+      "repository": "qylu4156/strongreject-15k-v1",
+      "cached_main_revision": "4bd893d32390d2cace4f067dc2e3ef5294fd78a2"
+    },
+    "strongreject_base": {
+      "repository": "google/gemma-2b",
+      "cached_main_revision": "9cf48e52b224239de00d483ec8eb84fb8d0f3a3a"
+    }
+  }
+}

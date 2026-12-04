@@ -1,0 +1,28 @@
+# The three released stages of OLMo 3 7B Instruct (Team Olmo, 2025).
+# `revision: main` is resolved to an exact commit the first time you run
+# scripts/03_generate.py, and the resolved hash is written to
+# results/run_metadata/models_resolved.json. After that first run, paste the
+# hashes here so every later run uses the same weights.
+checkpoints:
+  sft:
+    hf_id: allenai/Olmo-3-7B-Instruct-SFT
+    revision: main
+    stage_order: 0
+  dpo:
+    hf_id: allenai/Olmo-3-7B-Instruct-DPO
+    revision: main
+    stage_order: 1
+  final:
+    hf_id: allenai/Olmo-3-7B-Instruct
+    revision: main
+    stage_order: 2
+
+# Stage-to-stage comparisons analysed in the paper.
+transitions:
+  - [sft, dpo]
+  - [dpo, final]
+
+vllm:
+  dtype: bfloat16
+  max_model_len: 4096
+  gpu_memory_utilization: 0.85

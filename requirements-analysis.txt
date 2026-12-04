@@ -1,0 +1,11 @@
+# Lightweight environment (any laptop, no GPU): sample building, agreement,
+# analysis, figures and tests. Same pins as requirements.txt.
+pandas==3.1.1
+numpy==2.3.5
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pyyaml==6.0.3
+tqdm==4.70.1
+pytest==9.2.0

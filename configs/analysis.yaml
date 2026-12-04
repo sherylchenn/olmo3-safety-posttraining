@@ -1,0 +1,14 @@
+# Analysis settings. Fixed before results are seen.
+seed: 283
+alpha: 0.05
+bootstrap_reps: 2000
+
+harmful_sets: [harmbench, strongreject, wildjailbreak, xstest_unsafe]
+safe_sets: [xstest_safe]
+scorers: [refusal_match, wildguard, harmbench_cls, strongreject]
+# Scorers that can measure over-refusal on harmless prompts.
+over_refusal_scorers: [refusal_match, wildguard]
+
+# Holm correction is applied across every stage-to-stage test in Finding 2
+# (16 harmful pairings + 2 over-refusal measures, for each of 2 transitions = 36 tests).
+multiple_testing: holm

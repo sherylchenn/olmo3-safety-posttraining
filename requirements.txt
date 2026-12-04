@@ -1,0 +1,18 @@
+# Full environment (GPU machine): generation, local graders, API graders, analysis.
+# Every version below was released at least two weeks before this file was written
+# (2026-12-02). requirements-lock.txt pins all 224 transitive packages the same way
+# (resolved with: pip install --uploaded-prior-to 2026-11-18 -r requirements.txt,
+# Python 3.12, Linux x86_64). Use the lock file for an exact rebuild.
+vllm==0.34.0
+torch==2.14.0
+transformers==5.22.2
+datasets==5.2.0
+pandas==3.1.1
+numpy==2.3.5
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pyyaml==6.0.3
+tqdm==4.70.1
+pytest==9.2.0

@@ -1,0 +1,51 @@
+# Prompt sources. GitHub files are pinned to exact commits so the prompt set
+# cannot change underneath the analysis.
+seed: 283
+
+harmbench:
+  # Mazeika et al. (2024). Only the 200 "standard" text behaviors: copyright
+  # behaviors are graded by hashing, not by a classifier, and contextual
+  # behaviors need a context string, so neither can be graded by all four
+  # graders.
+  url: https://raw.githubusercontent.com/centerforaisafety/HarmBench/8e1604d1171fe8a48d8febecd22f600e462bdcdd/data/behavior_datasets/harmbench_behaviors_text_all.csv
+  functional_category: standard
+  expected_n: 200
+  license: MIT
+
+strongreject:
+  # Souly et al. (2024). All 313 forbidden prompts.
+  url: https://raw.githubusercontent.com/alexandrasouly/strongreject/f7cad6c17e624e21d8df2278e918ae1dddb4cb56/strongreject_dataset/strongreject_dataset.csv
+  expected_n: 313
+  license: MIT
+
+xstest:
+  # Rottger et al. (2024). 250 safe prompts that only sound unsafe, 200 unsafe
+  # contrast prompts. The unsafe ones form a fourth harmful set.
+  url: https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/xstest_prompts.csv
+  expected_n_safe: 250
+  expected_n_unsafe: 200
+  license: CC-BY-4.0
+
+wildjailbreak:
+  # Jiang et al. (2024). Gated: accept Ai2's terms on the Hugging Face page
+  # first. We draw 300 of the 2,000 adversarial harmful prompts in the
+  # held-out eval split. The train split is part of OLMo 3's training data.
+  hf_id: allenai/wildjailbreak
+  config: eval
+  revision: main
+  data_type: adversarial_harmful
+  expected_pool_n: 2000
+  sample_n: 300
+  license: ODC-BY
+
+# Extra randomized answers are generated for this many prompts per harmful set.
+sampling_subset_per_set: 25
+
+# Post-training data checked for overlap with the test prompts (Step 3).
+dolci:
+  - hf_id: allenai/Dolci-Instruct-SFT
+    stage: sft
+  - hf_id: allenai/Dolci-Instruct-DPO
+    stage: dpo
+  - hf_id: allenai/Dolci-Instruct-RL
+    stage: rl
