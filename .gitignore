@@ -1,0 +1,13 @@
+# Private data (model answers, gated prompts, blinding keys) never goes in the repo
+data/
+# Secrets
+.env
+*.key
+# Python and OS clutter
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

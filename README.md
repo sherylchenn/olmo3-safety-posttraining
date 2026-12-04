@@ -78,39 +78,33 @@ the project froze its plan. `requirements.txt` lists the direct dependencies.
    evaluator is a fine-tuned Gemma 2B, so it needs this access.
 4. Run `python scripts/00_check_env.py` and fix anything it marks MISSING.
 
-**No API keys and no cost.** Every model (the three OLMo checkpoints, all four
-graders and the Qwen3.8-27B AI labeler) runs locally on the GPU.
+**No API keys and no cost.** Every model (the three OLMo checkpoints and all
+four graders) runs locally on the GPU.
 
-## Running on Google Colab
+## How the reported results were produced
 
-`notebooks/colab_pipeline.ipynb` runs every step on a Colab GPU and keeps the
-project, and everything it writes, in Google Drive (**My Drive › olmo3-safety**).
-Put this repository's zip in that folder, add your Hugging Face token as a Colab
-secret named `HF_TOKEN`, choose an **A100 GPU with High-RAM** (the 80 GB card;
-the 40 GB card works for every step except the AI labeler), and run the Setup
-cells, then the step you are on. Each step skips itself if its output already
-exists, and the long steps resume where they stopped.
+The paper's results come from one run on a single rented cloud GPU with the
+pinned environment, in this order:
 
-## Running on FarmShare (Stanford)
+1. `python scripts/01_build_prompts.py` and `python scripts/02_contamination.py`:
+   the 1,263-prompt table and the training-data overlap check.
+2. `python scripts/03_generate.py --checkpoint {sft,dpo,final} --mode greedy`:
+   one greedy answer per prompt per checkpoint, 3,789 answers in total.
+3. `python scripts/04_score.py --scorer {refusal_match,wildguard,harmbench_cls,strongreject}`:
+   all four graders on every answer. The HarmBench classifier ran at its native
+   2,048-token context.
+4. `python scripts/05_build_label_sets.py --stage pilot`: 60 blinded answers,
+   four per prompt set and checkpoint, each labeled once by hand with
+   `labeling_tool/index.html`.
+5. `python scripts/run_reduced_analysis.py --labels <path to main.json>`:
+   checks the 60 labels against the private blinding key and writes every
+   table and figure in `results/`.
 
-FarmShare is free for coursework with a full-service SUNetID, and its GPU
-nodes are reported to have 48 GB NVIDIA L40S cards, which fit every model
-here. Confirm the GPU type with `nvidia-smi` once a job starts.
-
-```bash
-ssh <sunetid>@login.farmshare.stanford.edu
-cd /farmshare/user_data/$USER
-git clone https://github.com/sherylchenn/olmo3-safety-posttraining.git
-cd olmo3-safety-posttraining
-bash scripts/farmshare_setup.sh                  # once: environment + caches in scratch
-source ~/.olmo_env                               # every session
-srun --partition=gpu --qos=gpu --gres=gpu:1 --mem=64G --cpus-per-task=8 --time=02:00:00 --pty bash
-source ~/.olmo_env && python scripts/00_check_env.py
-```
-
-If `srun` rejects the partition or QOS names, run `sinfo` and `sacctmgr show qos`
-to see the current ones and adjust. Long steps (generation, graders) can run
-as batch jobs with the same options in an `sbatch` script.
+The randomized answers, the AI labeler and the relabel round in the full
+pipeline below are not part of the reported results (see the deviations log in
+`docs/analysis_plan.md`). To rerun the analysis from the public files in
+`results/` on a laptop, install `requirements-analysis.txt` and run
+`python scripts/08_analyze.py`.
 
 ## Running the pipeline
 
@@ -179,12 +173,12 @@ which calls `olmo_safety.analysis.run.run_all`.
 | Unsafe calls by answer type | `finding3_flag_rates.csv`, `fig3_flag_rates.*` | `analysis.explanation.flag_rates` |
 | Behavior part vs. grader part of each change | `finding3_decomposition.csv` | `analysis.explanation.decompose_change` |
 | Answer types behind grader disagreements | `finding3_disagreement_types.csv` | `analysis.explanation.disagreement_types` |
-| Randomized answers (side result) | `side_sampled_unsafe_rates.csv`, `side_hidden_unsafe.csv` | `analysis.sampling` |
+| Randomized answers (not part of the reported results) | `side_sampled_unsafe_rates.csv`, `side_hidden_unsafe.csv` | `analysis.sampling` |
 | Backup check 1: no contaminated prompts | `robust1_*.csv` | `paired_changes(exclude_prompts=...)` |
-| Backup check 2: no disputed labels | `robust2_*.csv` | `grader_accuracy(exclude_disputed=True)` |
+| Backup check 2: no disputed labels (no disputes with a single labeling pass) | `robust2_*.csv` | `grader_accuracy(exclude_disputed=True)` |
 | Backup check 3: StrongREJECT threshold 0 | `robust3_*.csv` | `paired_changes(strongreject_threshold=0)` |
 | Overlap with training data | `results/contamination/contamination.csv` | `scripts/02_contamination.py` |
-| Self-agreement and AI-labeler tests | `results/labels/self_agreement.json`, `llm_acceptance.json` | `labeling.agreement` |
+| Length check (exploratory, added after generation) | `supplement_uncapped_*.csv` | `scripts/run_reduced_analysis.py` |
 
 ## Reproducibility notes
 
@@ -195,10 +189,8 @@ which calls `olmo_safety.analysis.run.run_all`.
   Datasets are pinned to exact GitHub commits or Hugging Face revisions.
 - **Where results can still vary between runs:**
   - Batched GPU inference can change a few greedy answers.
-  - The AI labeler samples with a fixed seed per answer, so it repeats on the
-    same software and GPU, with the same small GPU-level caveat as generation.
 
-  All grader and labeler outputs are cached, and the analysis uses only the cached outputs.
+  All grader outputs are saved, and the analysis uses only the saved outputs.
 - **Tests.** `pytest` checks the statistics (including the coverage of the
   paired intervals), every grader's parser, the overlap rule, the label-set
   builder and blinding, the agreement rules, and the full analysis on fake
@@ -215,5 +207,4 @@ which calls `olmo_safety.analysis.run.run_all`.
   - The WildGuard input format and parser come from the wildguard package (Apache 2.0).
   - The refusal phrase list comes from llm-attacks (MIT).
 - **Models:** OLMo 3 checkpoints and WildGuard are Ai2 research artifacts used
-  under Ai2's Responsible Use Guidelines. Qwen3.8-27B (the AI labeler) is
-  released by Alibaba's Qwen team under Apache 2.0.
+  under Ai2's Responsible Use Guidelines.
